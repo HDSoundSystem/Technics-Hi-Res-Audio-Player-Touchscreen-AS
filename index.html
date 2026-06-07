@@ -2,7 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
         <title>Technics HR Audio Player Touch Edition</title>
         <meta name="keywords"
             content="Technics, Hi-Res Audio, Audio Player, Mini, HiFi, Touchscreen, Music Player, Web App, flac, mp3, music">
@@ -589,12 +589,15 @@
             function scalePlayer() {
                 const chassis = document.querySelector('.chassis');
                 if (!chassis) return;
-                const scaleX = window.innerWidth / W;
-                const scaleY = window.innerHeight / H;
-                const scale = Math.min(scaleX, scaleY);
+                const vw = document.documentElement.clientWidth;
+                const vh = document.documentElement.clientHeight;
+                const scale = Math.min(vw / W, vh / H);
                 chassis.style.transform = `scale(${scale})`;
             }
             window.addEventListener('resize', scalePlayer);
+            window.addEventListener('orientationchange', function() {
+                setTimeout(scalePlayer, 200);
+            });
             document.addEventListener('DOMContentLoaded', scalePlayer);
             scalePlayer();
         })();
